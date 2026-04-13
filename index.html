@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rizal M Fajarhari – Creative Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#060c18;--bg2:#080f1f;--bg3:#0b1426;
+  --surface:#0f1d35;--surface2:#131f38;
+  --accent:#5b6df8;--accent2:#8b9bff;
+  --glow:rgba(91,109,248,0.3);
+  --text:#f0f4ff;--text2:#8b98b8;--text3:#4a5878;
+  --border:rgba(91,109,248,0.15);--border2:rgba(91,109,248,0.3);
+  --nav-bg:rgba(6,12,24,0.88);
+  --card-bg:rgba(15,29,53,0.7);
+  --img-bg:#0d1a30;
+}
+[data-theme="light"]{
+  --bg:#f0f3ff;--bg2:#e8ecf8;--bg3:#dde3f5;
+  --surface:#fff;--surface2:#f5f7ff;
+  --accent:#4455e8;--accent2:#5b6df8;
+  --glow:rgba(68,85,232,0.18);
+  --text:#0d1535;--text2:#3a4870;--text3:#8892b0;
+  --border:rgba(68,85,232,0.13);--border2:rgba(68,85,232,0.28);
+  --nav-bg:rgba(240,243,255,0.92);
+  --card-bg:rgba(255,255,255,0.85);
+  --img-bg:#e2e7f5;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+
+/* CURSOR GLOW */
+.cursor-glow{position:fixed;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none;z-index:1;transform:translate(-50%,-50%);transition:opacity .3s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(20px);border-color:var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--accent)}
+.nav-links{display:flex;gap:1.75rem;list-style:none;align-items:center}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.5px;text-transform:uppercase;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-dropdown{position:relative}
+.nav-dropdown-trigger{color:var(--text2);font-size:.78rem;font-weight:500;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;transition:color .2s;user-select:none}
+.nav-dropdown:hover .nav-dropdown-trigger{color:var(--text)}
+.nav-dropdown-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(-6px);background:var(--nav-bg);backdrop-filter:blur(20px);border:1px solid var(--border2);border-radius:12px;padding:.5rem;min-width:200px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:300}
+.nav-dropdown:hover .nav-dropdown-menu{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(0)}
+.nav-dropdown-menu a{display:flex;align-items:center;gap:.6rem;padding:.6rem .85rem;border-radius:8px;font-size:.8rem;color:var(--text2);text-decoration:none;transition:background .15s,color .15s;white-space:nowrap}
+.nav-dropdown-menu a:hover{background:var(--surface);color:var(--accent2)}
+.nav-dropdown-menu a::after{display:none}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.theme-btn{background:var(--surface);border:1px solid var(--border2);border-radius:8px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--text2);font-size:14px}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1.25rem 2rem;z-index:199}
+.mobile-menu.open{display:block}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:.85rem}
+.mobile-menu a{color:var(--text2);text-decoration:none;font-size:.85rem;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-36px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.reveal-l.visible{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(36px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.reveal-r.visible{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* GLOBAL SECTION */
+section{padding:6rem 2rem;position:relative}
+.container{max-width:1020px;margin:0 auto}
+.s-tag{display:inline-flex;align-items:center;gap:.5rem;color:var(--accent2);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;margin-bottom:.6rem}
+.s-tag::before{content:'';width:18px;height:1px;background:var(--accent)}
+.s-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;color:var(--text);margin-bottom:.5rem;letter-spacing:-1px}
+.s-title span{color:transparent;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.s-line{width:36px;height:2px;background:linear-gradient(90deg,var(--accent),transparent);border-radius:2px;margin-bottom:3rem}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:.4;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent)}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(91,109,248,.22),transparent 70%);top:-120px;right:-80px;animation:flt1 9s ease-in-out infinite}
+.orb2{width:280px;height:280px;background:radial-gradient(circle,rgba(139,155,255,.14),transparent 70%);bottom:80px;left:-40px;animation:flt2 11s ease-in-out infinite}
+@keyframes flt1{0%,100%{transform:translate(0,0)}50%{transform:translate(-25px,25px)}}
+@keyframes flt2{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-18px)}}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border2);color:var(--accent2);font-size:.7rem;font-weight:600;padding:.38rem 1rem;border-radius:20px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.5rem}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--glow)}50%{box-shadow:0 0 0 5px transparent}}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(2.6rem,5.5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-1.5px;margin-bottom:1rem}
+.hero-name .line{overflow:hidden;display:block}
+.hero-name .word{display:inline-block;animation:slideUp .8s cubic-bezier(.16,1,.3,1) both}
+.hero-name .grad{color:transparent;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+@keyframes slideUp{from{transform:translateY(105%);opacity:0}to{transform:translateY(0);opacity:1}}
+.hero-sub{color:var(--text2);font-size:.92rem;line-height:1.85;margin-bottom:2rem;max-width:400px}
+.hero-sub strong{color:var(--text);font-weight:600}
+.hero-btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.68rem 1.4rem;border-radius:10px;font-size:.8rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s;border:none;letter-spacing:.2px;position:relative;overflow:hidden}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 20px var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--glow);opacity:.92}
+.btn-outline{background:transparent;color:var(--accent2);border:1px solid var(--border2)}
+.btn-outline:hover{background:var(--surface);border-color:var(--accent);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:2rem}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:var(--accent);line-height:1}
+.stat-label{font-size:.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:.2rem}
+.stat{position:relative;padding-right:2rem}
+.stat::after{content:'';position:absolute;right:0;top:20%;height:60%;width:1px;background:var(--border2)}
+.stat:last-child::after{display:none}
+.photo-wrap{display:flex;justify-content:center;align-items:center;position:relative}
+.photo-card{width:290px;height:370px;border-radius:24px;background:var(--card-bg);border:1px solid var(--border2);backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.85rem;position:relative;overflow:hidden;animation:hFloat 6s ease-in-out infinite}
+.photo-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(91,109,248,.08),transparent 60%)}
+@keyframes hFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.avatar{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;color:#fff;box-shadow:0 0 30px var(--glow)}
+.photo-badge{position:absolute;bottom:-8px;right:-8px;background:var(--accent);color:#fff;border-radius:10px;padding:.45rem .8rem;font-size:.68rem;font-weight:600;box-shadow:0 4px 16px var(--glow)}
+.photo-badge2{position:absolute;top:-8px;left:-8px;background:var(--surface);border:1px solid var(--border2);color:var(--text2);border-radius:10px;padding:.45rem .8rem;font-size:.68rem;font-weight:600}
+.ftag{position:absolute;font-size:.65rem;font-weight:600;padding:.3rem .7rem;border-radius:20px;background:rgba(91,109,248,.15);border:1px solid var(--border2);color:var(--accent2);white-space:nowrap;animation:tFloat 4s ease-in-out infinite}
+.ft1{top:12%;right:-55px;animation-delay:.4s}
+.ft2{bottom:22%;left:-58px;animation-delay:1.5s}
+@keyframes tFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.about-text{color:var(--text2);font-size:.88rem;line-height:1.9}
+.about-text p{margin-bottom:1rem}
+.info-chips{margin-top:1.5rem;display:flex;flex-direction:column;gap:.55rem}
+.chip{display:flex;gap:.75rem;font-size:.8rem}
+.chip-label{color:var(--text3);font-size:.68rem;text-transform:uppercase;letter-spacing:.5px;min-width:58px;padding-top:2px}
+.chip-val{color:var(--text2)}
+.chip-val a{color:var(--accent2);text-decoration:none}
+.edu-item{display:flex;gap:1rem;padding:1.4rem;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;margin-bottom:.85rem;backdrop-filter:blur(10px);transition:border-color .25s}
+.edu-item:hover{border-color:var(--border2)}
+.edu-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--glow);flex-shrink:0;margin-top:5px}
+.edu-dot.m{background:var(--text3);box-shadow:none}
+.edu-year{font-size:.68rem;color:var(--accent2);font-weight:600;margin-bottom:.2rem}
+.edu-school{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--text)}
+.edu-desc{font-size:.75rem;color:var(--text3);margin-top:.15rem}
+
+/* SKILLS */
+#skills{background:var(--bg3)}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.sg-title{font-size:.68rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:1rem;font-weight:600}
+.stags{display:flex;flex-wrap:wrap;gap:.45rem}
+.stag{padding:.42rem .95rem;border-radius:20px;font-size:.76rem;font-weight:500;border:1px solid var(--border);color:var(--text2);background:var(--surface);transition:all .25s;cursor:default;position:relative;overflow:hidden}
+.stag::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:0;transition:opacity .25s}
+.stag span{position:relative;z-index:1}
+.stag:hover{color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+.stag:hover::before{opacity:1}
+.stag.tool{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 4px 14px var(--glow)}
+
+/* ─── PROJECT SECTIONS ─── */
+.proj-section{padding:6rem 2rem}
+.proj-section:nth-child(odd){background:var(--bg2)}
+.proj-section:nth-child(even){background:var(--bg3)}
+
+/* Project hero banner */
+.proj-banner{border-radius:20px;padding:3rem;margin-bottom:3rem;position:relative;overflow:hidden;display:flex;align-items:center;gap:2rem}
+.proj-banner::before{content:'';position:absolute;inset:0;opacity:.12}
+.proj-banner-icon{font-size:4rem;flex-shrink:0;filter:drop-shadow(0 4px 20px rgba(0,0,0,.4))}
+.proj-banner-info{flex:1}
+.proj-banner-label{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;margin-bottom:.4rem;opacity:.75}
+.proj-banner-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;line-height:1.05;margin-bottom:.6rem}
+.proj-banner-desc{font-size:.85rem;line-height:1.8;opacity:.8;max-width:520px}
+.proj-banner-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
+.pbtag{font-size:.68rem;font-weight:600;padding:.3rem .75rem;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85)}
+
+/* Project sub-sections */
+.proj-sub-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:1.25rem;display:flex;align-items:center;gap:.65rem}
+.proj-sub-title::before{content:'';width:3px;height:18px;background:var(--accent);border-radius:2px;flex-shrink:0}
+
+/* Feed grid — square frames */
+.feed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:2.5rem}
+.feed-frame{aspect-ratio:1;border-radius:14px;background:var(--img-bg);border:1px solid var(--border);overflow:hidden;position:relative;transition:all .3s}
+.feed-frame:hover{transform:translateY(-4px) scale(1.02);border-color:var(--border2);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.feed-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.feed-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:var(--text3)}
+.feed-placeholder svg{width:28px;height:28px;opacity:.35}
+.feed-placeholder span{font-size:.68rem;text-align:center;padding:0 .5rem;opacity:.5}
+
+/* Story grid — portrait frames 9:16 */
+.story-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem;margin-bottom:2.5rem}
+.story-frame{aspect-ratio:9/16;border-radius:16px;background:var(--img-bg);border:1px solid var(--border);overflow:hidden;position:relative;transition:all .3s}
+.story-frame:hover{transform:translateY(-4px) scale(1.02);border-color:var(--border2);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.story-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.story-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:var(--text3)}
+.story-placeholder svg{width:22px;height:22px;opacity:.35}
+.story-placeholder span{font-size:.6rem;text-align:center;padding:0 .4rem;opacity:.5}
+
+/* Logo showcase */
+.logo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;margin-bottom:2.5rem}
+.logo-frame{aspect-ratio:1;border-radius:14px;background:var(--img-bg);border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;transition:all .3s;position:relative}
+.logo-frame:hover{transform:translateY(-4px) scale(1.02);border-color:var(--border2);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.logo-frame img{max-width:75%;max-height:75%;object-fit:contain}
+.logo-frame.white-bg{background:#fff}
+
+/* Digital imaging grid — landscape */
+.di-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-bottom:2.5rem}
+.di-frame{aspect-ratio:4/3;border-radius:14px;background:var(--img-bg);border:1px solid var(--border);overflow:hidden;transition:all .3s;position:relative}
+.di-frame:hover{transform:translateY(-4px) scale(1.01);border-color:var(--border2);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.di-frame img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Shared placeholder icon */
+.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:var(--text3)}
+.ph svg{opacity:.3}
+.ph-label{font-size:.62rem;opacity:.45;text-align:center;padding:0 .5rem;line-height:1.4}
+
+/* Image index badge */
+.img-badge{position:absolute;bottom:.5rem;left:.5rem;background:rgba(0,0,0,.55);color:rgba(255,255,255,.7);font-size:.6rem;font-weight:600;padding:.2rem .5rem;border-radius:6px;backdrop-filter:blur(4px)}
+
+/* CONTACT */
+#contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact-text{color:var(--text2);font-size:.88rem;line-height:1.85;margin-bottom:1.5rem}
+.clink{display:flex;gap:.85rem;align-items:center;padding:.95rem 1.1rem;background:var(--card-bg);border:1px solid var(--border);border-radius:12px;margin-bottom:.75rem;text-decoration:none;transition:all .25s;backdrop-filter:blur(10px)}
+.clink:hover{border-color:var(--border2);transform:translateX(4px)}
+.cicon{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cicon svg{width:15px;height:15px;fill:#fff}
+.clabel{font-size:.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.1rem}
+.cval{font-size:.8rem;color:var(--text);font-weight:500}
+.dl-box{background:var(--card-bg);border:1px solid var(--border);border-radius:18px;padding:1.75rem;backdrop-filter:blur(20px);position:relative;overflow:hidden}
+.dl-box::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%)}
+.dl-box h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--text);margin-bottom:.3rem}
+.dl-box p{font-size:.78rem;color:var(--text3);margin-bottom:1.4rem}
+.dl-btns{display:flex;flex-direction:column;gap:.55rem}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:1.6rem 2rem}
+.footer-inner{max-width:1020px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.footer-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--accent)}
+.footer-copy{font-size:.75rem;color:var(--text3)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-inner{text-align:center}
+  .hero-btns,.hero-stats{justify-content:center}
+  .hero-sub{margin:0 auto 2rem}
+  .photo-wrap{order:-1}
+  .ft1,.ft2{display:none}
+  .skills-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  section,.proj-section{padding:4rem 1.25rem}
+  .proj-banner{flex-direction:column;text-align:center;padding:2rem}
+  .proj-banner-tags{justify-content:center}
+  .feed-grid{grid-template-columns:repeat(2,1fr)}
+  .story-grid{grid-template-columns:repeat(3,1fr)}
+  .di-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .story-grid{grid-template-columns:repeat(2,1fr)}
+  .logo-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body data-theme="dark">
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <span class="nav-logo">RMF</span>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li class="nav-dropdown">
+      <span class="nav-dropdown-trigger">Projects <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left:3px;vertical-align:middle"><polyline points="6 9 12 15 18 9"/></svg></span>
+      <div class="nav-dropdown-menu">
+        <a href="#proj-dimsum">🥟 Dimsum Mentai Iyut</a>
+        <a href="#proj-cleanarea">👟 Clean Area</a>
+        <a href="#proj-digital">✨ Digital Imaging</a>
+        <a href="#proj-pawjoy">🐾 PawJoy</a>
+      </div>
+    </li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeToggle">☀</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#hero" onclick="closeMobile()">Home</a></li>
+    <li><a href="#about" onclick="closeMobile()">About</a></li>
+    <li><a href="#skills" onclick="closeMobile()">Skills</a></li>
+    <li style="padding:.2rem 0;font-size:.65rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);font-weight:600">Projects</li>
+    <li style="padding-left:.75rem"><a href="#proj-dimsum" onclick="closeMobile()">🥟 Dimsum Mentai Iyut</a></li>
+    <li style="padding-left:.75rem"><a href="#proj-cleanarea" onclick="closeMobile()">👟 Clean Area</a></li>
+    <li style="padding-left:.75rem"><a href="#proj-digital" onclick="closeMobile()">✨ Digital Imaging</a></li>
+    <li style="padding-left:.75rem"><a href="#proj-pawjoy" onclick="closeMobile()">🐾 PawJoy</a></li>
+    <li><a href="#contact" onclick="closeMobile()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">Creative Designer</div>
+        <h1 class="hero-name">
+          <span class="line"><span class="word" style="animation-delay:.1s">Rizal M</span></span>
+          <span class="line"><span class="word grad" style="animation-delay:.25s">Fajarhari</span></span>
+        </h1>
+        <p class="hero-sub">HRIS Consultant turned <strong>Graphic Designer</strong> — bridging analytical thinking with bold visual storytelling.</p>
+        <div class="hero-btns">
+          <a href="#" class="btn btn-primary">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Resume
+          </a>
+          <a href="#" class="btn btn-outline">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Portfolio PDF
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num">2+</div><div class="stat-label">Yrs HRIS</div></div>
+          <div class="stat"><div class="stat-num">3.45</div><div class="stat-label">GPA</div></div>
+          <div class="stat"><div class="stat-num">4</div><div class="stat-label">Projects</div></div>
+        </div>
+      </div>
+      <div class="photo-wrap">
+        <div class="photo-card">
+          <div class="avatar">RMF</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text)">Rizal M Fajarhari</div>
+          <div style="font-size:.75rem;color:var(--accent2)">Graphic Designer & HRIS</div>
+          <div style="font-size:.68rem;color:var(--text3);text-align:center;padding:0 1rem">Replace with your photo<br/>in the HTML source</div>
+        </div>
+        <div class="photo-badge">Available for internship ✦</div>
+        <div class="photo-badge2">📍 Jakarta, ID</div>
+        <div class="ftag ft1">Adobe Illustrator ✦</div>
+        <div class="ftag ft2">✦ Figma & Canva</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="container">
+    <div class="reveal"><div class="s-tag">About Me</div></div>
+    <div class="reveal d1"><h2 class="s-title">Who I <span>Am</span></h2></div>
+    <div class="reveal d2"><div class="s-line"></div></div>
+    <div class="about-grid">
+      <div class="reveal-l d1">
+        <div class="about-text">
+          <p>I am an Informatics graduate currently working as an HRIS Consultant, with a strong passion for graphic design. I bring analytical thinking and problem-solving skills, combined with a creative approach to visual design.</p>
+          <p>Currently enrolled in the Graphic Design Career Accelerator Bootcamp at Tempat Belajar (Batch #23), continuously learning and exploring new creative ideas.</p>
+          <p>I'm eager to gain hands-on experience and contribute through internship opportunities in graphic design.</p>
+        </div>
+        <div class="info-chips">
+          <div class="chip"><span class="chip-label">Email</span><span class="chip-val"><a href="mailto:rizalmaulanafajarhari@yahoo.co.id">rizalmaulanafajarhari@yahoo.co.id</a></span></div>
+          <div class="chip"><span class="chip-label">Phone</span><span class="chip-val">0858-810-28504</span></div>
+          <div class="chip"><span class="chip-label">Based in</span><span class="chip-val">Jakarta, Indonesia</span></div>
+        </div>
+      </div>
+      <div class="reveal-r d2">
+        <div style="font-size:.68rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:1rem;font-weight:600">Education</div>
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div>
+            <div class="edu-year">2025 – 2026</div>
+            <div class="edu-school">Tempat Belajar</div>
+            <div class="edu-desc">Graphic Design Career Accelerator — Batch #23</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-dot m"></div>
+          <div>
+            <div class="edu-year">2015 – 2017</div>
+            <div class="edu-school">Universitas Indraprasta PGRI</div>
+            <div class="edu-desc">Bachelor of Informatics Engineering — GPA 3.45</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills" style="background:var(--bg3)">
+  <div class="container">
+    <div class="reveal"><div class="s-tag">Expertise</div></div>
+    <div class="reveal d1"><h2 class="s-title">Skills & <span>Tools</span></h2></div>
+    <div class="reveal d2"><div class="s-line"></div></div>
+    <div class="skills-grid">
+      <div class="reveal-l d2">
+        <div class="sg-title">Design Tools</div>
+        <div class="stags">
+          <div class="stag tool"><span>Adobe Illustrator</span></div>
+          <div class="stag tool"><span>Adobe Photoshop</span></div>
+          <div class="stag tool"><span>Figma</span></div>
+          <div class="stag tool"><span>Canva</span></div>
+        </div>
+      </div>
+      <div class="reveal-r d3">
+        <div class="sg-title">Skills</div>
+        <div class="stags">
+          <div class="stag"><span>Social Media Design</span></div>
+          <div class="stag"><span>Branding</span></div>
+          <div class="stag"><span>Digital Imaging</span></div>
+          <div class="stag"><span>Logo Design</span></div>
+          <div class="stag"><span>HRIS</span></div>
+          <div class="stag"><span>Visual Storytelling</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PROJECT 1 — DIMSUM MENTAI IYUT
+═══════════════════════════════════════ -->
+<div class="proj-section" id="proj-dimsum">
+  <div class="container">
+
+    <!-- Banner -->
+    <div class="reveal">
+      <div class="proj-banner" style="background:linear-gradient(135deg,#2a0e00,#7a2800,#cc4400);color:#fff">
+        <div class="proj-banner-icon">🥟</div>
+        <div class="proj-banner-info">
+          <div class="proj-banner-label">Social Media Design · Client Project</div>
+          <div class="proj-banner-title">Dimsum Mentai Iyut</div>
+          <div class="proj-banner-desc">Dimsum Mentai Iyut adalah bisnis UMKM yang berlokasi di Cilandak, Jakarta Selatan. Menghadirkan dimsum mentai dengan cita rasa gurih dan creamy, harga mulai Rp20.000 – Rp95.000. Strategi visual untuk meningkatkan awareness, engagement, dan penjualan.</div>
+          <div class="proj-banner-tags">
+            <span class="pbtag">Instagram Feed</span>
+            <span class="pbtag">Instagram Story</span>
+            <span class="pbtag">Food Brand</span>
+            <span class="pbtag">Canva / Photoshop</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feed -->
+    <div class="reveal d1">
+      <div class="proj-sub-title">Instagram Feed</div>
+      <div class="feed-grid">
+        <div class="feed-frame">
+          <!-- SWAP: <img src="images/dimsum-feed-1.jpg" alt="Dimsum Feed 1"/> -->
+          <div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">dimsum-feed-1.jpg</span></div>
+          <div class="img-badge">Feed 1</div>
+        </div>
+        <div class="feed-frame">
+          <div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">dimsum-feed-2.jpg</span></div>
+          <div class="img-badge">Feed 2</div>
+        </div>
+        <div class="feed-frame">
+          <div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">dimsum-feed-3.jpg</span></div>
+          <div class="img-badge">Feed 3</div>
+        </div>
+        <div class="feed-frame">
+          <div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">dimsum-feed-4.jpg</span></div>
+          <div class="img-badge">Feed 4</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story -->
+    <div class="reveal d2">
+      <div class="proj-sub-title">Instagram Story</div>
+      <div class="story-grid">
+        <div class="story-frame">
+          <!-- SWAP: <img src="images/dimsum-story-1.jpg" alt="Dimsum Story 1"/> -->
+          <div class="ph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">dimsum-story-1.jpg</span></div>
+          <div class="img-badge">Story 1</div>
+        </div>
+        <div class="story-frame">
+          <div class="ph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">dimsum-story-2.jpg</span></div>
+          <div class="img-badge">Story 2</div>
+        </div>
+        <div class="story-frame">
+          <div class="ph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">dimsum-story-3.jpg</span></div>
+          <div class="img-badge">Story 3</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROJECT 2 — CLEAN AREA
+═══════════════════════════════════════ -->
+<div class="proj-section" id="proj-cleanarea">
+  <div class="container">
+
+    <div class="reveal">
+      <div class="proj-banner" style="background:linear-gradient(135deg,#021a06,#055c16,#1a7a30);color:#fff">
+        <div class="proj-banner-icon">👟</div>
+        <div class="proj-banner-info">
+          <div class="proj-banner-label">Social Media Design · Client Project</div>
+          <div class="proj-banner-title">Clean Area</div>
+          <div class="proj-banner-desc">Layanan profesional spesialis cuci, reparasi, dan repaint sepatu selama 6 tahun di Sukarame, Bandar Lampung. Identitas visual bold dengan palet hijau & kuning untuk meningkatkan kepercayaan pelanggan dan awareness digital.</div>
+          <div class="proj-banner-tags">
+            <span class="pbtag">Instagram Feed</span>
+            <span class="pbtag">Instagram Story</span>
+            <span class="pbtag">Shoe Care Brand</span>
+            <span class="pbtag">Canva / Photoshop</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d1">
+      <div class="proj-sub-title">Instagram Feed</div>
+      <div class="feed-grid">
+        <div class="feed-frame">
+          <div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">cleanarea-feed-1.jpg</span></div>
+          <div class="img-badge">Feed 1</div>
+        </div>
+        <div class="feed-frame">
+          <div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">cleanarea-feed-2.jpg</span></div>
+          <div class="img-badge">Feed 2</div>
+        </div>
+        <div class="feed-frame">
+          <div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">cleanarea-feed-3.jpg</span></div>
+          <div class="img-badge">Feed 3</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d2">
+      <div class="proj-sub-title">Instagram Story</div>
+      <div class="story-grid">
+        <div class="story-frame">
+          <div class="ph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">cleanarea-story-1.jpg</span></div>
+          <div class="img-badge">Story 1</div>
+        </div>
+        <div class="story-frame">
+          <div class="ph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">cleanarea-story-2.jpg</span></div>
+          <div class="img-badge">Story 2</div>
+        </div>
+        <div class="story-frame">
+          <div class="ph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">cleanarea-story-3.jpg</span></div>
+          <div class="img-badge">Story 3</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROJECT 3 — DIGITAL IMAGING
+═══════════════════════════════════════ -->
+<div class="proj-section" id="proj-digital">
+  <div class="container">
+
+    <div class="reveal">
+      <div class="proj-banner" style="background:linear-gradient(135deg,#00091f,#00205a,#0044bb);color:#fff">
+        <div class="proj-banner-icon">✨</div>
+        <div class="proj-banner-info">
+          <div class="proj-banner-label">Digital Imaging · Individual Assignment</div>
+          <div class="proj-banner-title">Digital Imaging</div>
+          <div class="proj-banner-desc">Tugas individu digital imaging menggunakan Adobe Photoshop. Menggabungkan teknik compositing, color grading, dan retouching untuk menciptakan visual iklan produk yang profesional dan eye-catching.</div>
+          <div class="proj-banner-tags">
+            <span class="pbtag">Adobe Photoshop</span>
+            <span class="pbtag">Compositing</span>
+            <span class="pbtag">Product Ads</span>
+            <span class="pbtag">Color Grading</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d1">
+      <div class="proj-sub-title">Pocari Sweat</div>
+      <div class="di-grid">
+        <div class="di-frame">
+          <div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">pocari-digital.jpg</span></div>
+          <div class="img-badge">Pocari Sweat</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d2">
+      <div class="proj-sub-title">Donaux — Fine Donuts</div>
+      <div class="di-grid">
+        <div class="di-frame">
+          <div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">donaux-digital.jpg</span></div>
+          <div class="img-badge">Donaux</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d3">
+      <div class="proj-sub-title">Laneige Skincare</div>
+      <div class="di-grid">
+        <div class="di-frame">
+          <div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">laneige-digital.jpg</span></div>
+          <div class="img-badge">Laneige</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROJECT 4 — PAWJOY
+═══════════════════════════════════════ -->
+<div class="proj-section" id="proj-pawjoy">
+  <div class="container">
+
+    <div class="reveal">
+      <div class="proj-banner" style="background:linear-gradient(135deg,#011a18,#024a40,#066655);color:#fff">
+        <div class="proj-banner-icon">🐾</div>
+        <div class="proj-banner-info">
+          <div class="proj-banner-label">Logo Design · Individual Assignment</div>
+          <div class="proj-banner-title">PawJoy</div>
+          <div class="proj-banner-desc">PawJoy adalah brand pet care yang menggabungkan "Paw" (telapak kaki kucing) dan "Joy" (kebahagiaan). Logo dirancang dengan identitas teal yang bersih, tersedia dalam beberapa variasi lockup untuk penggunaan yang fleksibel.</div>
+          <div class="proj-banner-tags">
+            <span class="pbtag">Adobe Illustrator</span>
+            <span class="pbtag">Logo Design</span>
+            <span class="pbtag">Brand Identity</span>
+            <span class="pbtag">Pet Care</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d1">
+      <div class="proj-sub-title">Logo Variations</div>
+      <div class="logo-grid">
+        <div class="logo-frame">
+          <!-- SWAP: <img src="images/pawjoy-logo-1.png" alt="PawJoy Stacked"/> -->
+          <div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">pawjoy-logo-stacked.png</span></div>
+          <div class="img-badge">Stacked</div>
+        </div>
+        <div class="logo-frame">
+          <div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">pawjoy-logo-horizontal.png</span></div>
+          <div class="img-badge">Horizontal</div>
+        </div>
+        <div class="logo-frame" style="background:#fff">
+          <div class="ph" style="color:#999"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label" style="color:#aaa">pawjoy-white-bg.png</span></div>
+          <div class="img-badge">On White</div>
+        </div>
+        <div class="logo-frame" style="background:linear-gradient(135deg,#024a40,#066655)">
+          <div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="ph-label">pawjoy-icon-only.png</span></div>
+          <div class="img-badge">Icon Only</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal"><div class="s-tag">Get In Touch</div></div>
+    <div class="reveal d1"><h2 class="s-title">Let's <span>Connect</span></h2></div>
+    <div class="reveal d2"><div class="s-line"></div></div>
+    <div class="contact-grid">
+      <div class="reveal-l d2">
+        <p class="contact-text">I'm open to internship and freelance opportunities in graphic design. Have a project in mind? Let's make something amazing together.</p>
+        <a href="mailto:rizalmaulanafajarhari@yahoo.co.id" class="clink">
+          <div class="cicon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          <div><div class="clabel">Email</div><div class="cval">rizalmaulanafajarhari@yahoo.co.id</div></div>
+        </a>
+        <a href="tel:085881028504" class="clink">
+          <div class="cicon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div>
+          <div><div class="clabel">Phone</div><div class="cval">0858-810-28504</div></div>
+        </a>
+      </div>
+      <div class="reveal-r d3">
+        <div class="dl-box">
+          <h3>Download Files</h3>
+          <p>Get a copy of my resume or full portfolio PDF</p>
+          <div class="dl-btns">
+            <a href="#" class="btn btn-primary" style="justify-content:center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Resume
+            </a>
+            <a href="#" class="btn btn-outline" style="justify-content:center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Portfolio PDF
+            </a>
+          </div>
+          <p style="font-size:.65rem;color:var(--text3);margin-top:.75rem;text-align:center">Replace href="#" with your actual file URLs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-name">Rizal M Fajarhari</span>
+    <span class="footer-copy">© 2026 · Crafted with passion · Jakarta</span>
+  </div>
+</footer>
+
+<script>
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+document.getElementById('themeToggle').addEventListener('click', function() {
+  const dark = document.body.dataset.theme === 'dark';
+  document.body.dataset.theme = dark ? 'light' : 'dark';
+  this.textContent = dark ? '☾' : '☀';
+});
+
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => { ham.classList.toggle('open'); mob.classList.toggle('open'); });
+function closeMobile() { ham.classList.remove('open'); mob.classList.remove('open'); }
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
